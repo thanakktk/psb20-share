@@ -98,6 +98,11 @@
     .btn-blue { background: #2F80ED; }
     .btn-green { background: #06c755; }
     .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .ver {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -136,10 +141,10 @@
        onclick="return goBackToOA(event)">
       กลับสู่ LINE OA
     </a>
+    <div class="ver">PSB20 Share v2</div>
   </main>
 
   <script>
-    // เปลี่ยนค่านี้เป็น LIFF ID ของแอป "PSB20 Share Card" ที่สร้างใหม่
     const SHARE_LIFF_ID = '2012496691-oSpXImVI';
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw8baenWW34jLGz7w5rRMV89h-4cMBkqWl_G-pDdaJNbaxrm9bGa8PR1qf7E3-5AEOEUA/exec';
     const OA_URL = 'https://line.me/R/oaMessage/%40689dyeys/';
@@ -153,7 +158,9 @@
       const out = new URLSearchParams(window.location.search);
       if (!out.get('id') || !out.get('sig')) {
         const state = out.get('liff.state') || '';
-        const inner = new URLSearchParams(state.startsWith('?') ? state.slice(1) : state);
+        const qIndex = state.indexOf('?');
+        const rawQuery = qIndex >= 0 ? state.slice(qIndex + 1) : state;
+        const inner = new URLSearchParams(rawQuery);
         if (!out.get('id') && inner.get('id')) out.set('id', inner.get('id'));
         if (!out.get('sig') && inner.get('sig')) out.set('sig', inner.get('sig'));
       }
@@ -165,13 +172,17 @@
 
     function renderPreview(member) {
       if (!member) return;
+      const logo = $('cLogo');
+      logo.onerror = () => { logo.hidden = true; };
       if (/^https:\/\//i.test(member.logoUrl || '')) {
-        $('cLogo').src = member.logoUrl;
-        $('cLogo').hidden = false;
+        logo.src = member.logoUrl;
+        logo.hidden = false;
       }
+      const avatar = $('cAvatar');
+      avatar.onerror = () => { avatar.hidden = true; };
       if (/^https:\/\//i.test(member.avatarUrl || '')) {
-        $('cAvatar').src = member.avatarUrl;
-        $('cAvatar').hidden = false;
+        avatar.src = member.avatarUrl;
+        avatar.hidden = false;
       }
       $('cName').textContent = [member.prefix, member.firstName, member.lastName].filter(Boolean).join(' ');
       $('cClass').textContent = 'รุ่น ' + (member.className || '20');
@@ -262,18 +273,18 @@
         liffErr = (e && (e.code || e.message)) || 'LIFF init error';
       }
 
-        const params = getParams();
-              let data = await dataPromise;
-              if (!data && params.id && params.sig) {
-                try {
-                  data = await fetchCard(params.id, params.sig);
-                } catch (e) {
-                  data = {
-                    success: false,
-                    message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && e.message) || 'error')
-                  };
-                }
-              }
+      const params = getParams();
+      let data = await dataPromise;
+      if (!data && params.id && params.sig) {
+        try {
+          data = await fetchCard(params.id, params.sig);
+        } catch (e) {
+          data = {
+            success: false,
+            message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && (e.message || e.name)) || String(e))
+          };
+        }
+      }
 
       $('spinner').hidden = true;
 
@@ -316,7 +327,6 @@
       }
 
       $('shareBtn').onclick = () => openPicker(false);
-      // เรียกตัวเลือกผู้รับแบบการ์ดทันทีโดยไม่ต้องยืนยัน
       await openPicker(true);
     }
 

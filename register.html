@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>ลงทะเบียนสมาชิก • พสบ.ทอ. รุ่น 20</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://static.line-scdn.net" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <style>
+    :root {
+      --primary: #103665;
+      --secondary: #24558b;
+      --gold: #d9b86b;
+      --green: #06c755;
+      --background: #edf2f8;
+      --text: #183153;
+      --muted: #64748b;
+      --border: #dce4ee;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--background);
+      font-family: 'Prompt', sans-serif;
+      color: var(--text);
+    }
+    .header {
+      background: linear-gradient(145deg, #082448, #164477);
+      padding: 28px 20px;
+      text-align: center;
+      color: #fff;
+    }
+    .logo {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      font-size: 32px;
+    }
+    .header h1 { margin: 0; font-size: 22px; font-weight: 600; }
+    .header p { margin: 6px 0 0; font-size: 12px; color: #dce7f5; letter-spacing: .5px; }
+    .container { width: 100%; max-width: 520px; margin: 18px auto; padding: 0 16px 32px; }
+    .panel {
+      background: #fff;
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 6px 24px rgba(16,54,101,.08);
+    }
+    .panel-title { font-size: 20px; font-weight: 600; color: var(--primary); margin: 0 0 6px; }
+    .description { font-size: 13px; color: var(--muted); line-height: 1.75; margin: 0 0 18px; }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--primary);
+      margin: 22px 0 14px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+    .form-group { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 6px; }
+    .required { color: #dc2626; }
+    input {
+      width: 100%;
+      height: 46px;
+      padding: 10px 13px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+    input:focus { border-color: var(--secondary); box-shadow: 0 0 0 3px rgba(36,85,139,.1); }
+    input[readonly] { background: #f1f5f9; color: #64748b; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .helper { margin-top: 5px; font-size: 11px; color: var(--muted); }
+    .account-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 12px;
+      margin-bottom: 18px;
+      border-radius: 10px;
+      background: #ecfdf5;
+      color: #15803d;
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .alert {
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      border-radius: 9px;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #b91c1c;
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      border: 0;
+      border-radius: 11px;
+      padding: 14px 12px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+    .btn + .btn { margin-top: 11px; }
+    .btn-primary { background: var(--primary); }
+    .btn-green { background: var(--green); }
+    .btn-secondary { background: #e7edf5; color: var(--primary); }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .center { text-align: center; }
+    .loader {
+      width: 38px;
+      height: 38px;
+      border: 4px solid #dbeafe;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      animation: spin .9s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-icon {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dcfce7;
+      color: #15803d;
+      font-size: 36px;
+      font-weight: 600;
+    }
+    .warning-icon { background: #fff7df; color: #b7791f; }
+    .error-icon { background: #fee2e2; color: #b91c1c; }
+    .status-title { font-size: 20px; font-weight: 600; color: var(--primary); margin: 0 0 10px; }
+    .status-msg { font-size: 14px; color: var(--muted); line-height: 1.8; margin: 0 0 22px; overflow-wrap: anywhere; }
+    .privacy { font-size: 11px; color: var(--muted); line-height: 1.75; margin: 16px 0 20px; }
+    .footer { text-align: center; color: #94a3b8; font-size: 11px; margin-top: 20px; line-height: 1.7; }
+    .hidden { display: none !important; }
+    @media (max-width: 360px) { .grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="logo">✈</div>
+    <h1>ชมรม พสบ.ทอ. รุ่น 20</h1>
+    <p>MEMBER REGISTRATION SYSTEM</p>
+  </header>
+
+  <main class="container">
+    <!-- Loading -->
+    <section id="loadingArea" class="panel center">
+      <div class="loader"></div>
+      <h2 class="status-title">กำลังดำเนินการ</h2>
+      <p id="loadingMsg" class="status-msg">กำลังเชื่อมต่อบัญชี LINE และตรวจสอบสถานะสมาชิก…</p>
+    </section>
+
+    <!-- Registration Form -->
+    <section id="formArea" class="panel hidden">
+      <h2 class="panel-title">ลงทะเบียนสมาชิก</h2>
+      <p class="description">กรุณากรอกข้อมูลให้ครบถ้วน เพื่อเปิดใช้งานบัตรสมาชิกดิจิทัล</p>
+      <div class="account-status"><span class="dot"></span><span>เชื่อมต่อบัญชี LINE แล้ว</span></div>
+      <div id="formError" class="alert hidden" role="alert"></div>
+
+      <form id="regForm">
+        <div class="section-title">ข้อมูลส่วนบุคคล</div>
+        <div class="form-group">
+          <label for="prefix">คำนำหน้า / ยศ <span class="required">*</span></label>
+          <input id="prefix" type="text" maxlength="40" placeholder="กรอกคำนำหน้าหรือยศ" required>
+        </div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="firstName">ชื่อ <span class="required">*</span></label>
+            <input id="firstName" type="text" maxlength="50" placeholder="ชื่อจริง" required>
+          </div>
+          <div class="form-group">
+            <label for="lastName">นามสกุล <span class="required">*</span></label>
+            <input id="lastName" type="text" maxlength="50" placeholder="นามสกุล" required>
+          </div>
+        </div>
+        <div class="grid">
+          <div class="form-group">
+            <label for="nickname">ชื่อเล่น</label>
+            <input id="nickname" type="text" maxlength="30" placeholder="ชื่อเล่น">
+          </div>
+          <div class="form-group">
+            <label for="className">รุ่น</label>
+            <input id="className" type="text" value="20" readonly>
+          </div>
+        </div>
+
+        <div class="section-title">ข้อมูลการติดต่อ</div>
+        <div class="form-group">
+          <label for="phone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+          <input id="phone" type="tel" inputmode="numeric" maxlength="10" placeholder="08XXXXXXXX" required>
+          <div class="helper">กรุณากรอกเบอร์โทรศัพท์ 10 หลัก</div>
+        </div>
+        <div class="form-group">
+          <label for="lineId">LINE ID <span class="required">*</span></label>
+          <input id="lineId" type="text" maxlength="60" placeholder="กรอก LINE ID ของคุณ" required>
+        </div>
+
+        <div class="section-title">ข้อมูลหน่วยงาน</div>
+        <div class="form-group">
+          <label for="organization">หน่วยงาน <span class="required">*</span></label>
+          <input id="organization" type="text" maxlength="100" placeholder="กรอกชื่อหน่วยงาน" required>
+        </div>
+        <div class="form-group">
+          <label for="position">ตำแหน่ง <span class="required">*</span></label>
+          <input id="position" type="text" maxlength="100" placeholder="กรอกตำแหน่งปัจจุบัน" required>
+        </div>
+
+        <p class="privacy">
+          ข้อมูลจะถูกนำไปใช้สำหรับระบบทะเบียนและบัตรสมาชิกดิจิทัลของชมรม พสบ.ทอ. รุ่น 20
+          โดยเชื่อมโยงกับบัญชี LINE ของคุณอัตโนมัติ
+        </p>
+
+        <button id="submitBtn" class="btn btn-primary" type="submit">ลงทะเบียนสมาชิก</button>
+        <button id="linkBtn" class="btn btn-secondary" type="button">เป็นสมาชิกอยู่แล้ว / เชื่อมบัญชีเดิม</button>
+      </form>
+    </section>
+
+    <!-- Success / Already Registered -->
+    <section id="successArea" class="panel center hidden">
+      <div class="status-icon">✓</div>
+      <h2 id="successTitle" class="status-title">ลงทะเบียนสำเร็จ</h2>
+      <p id="successMsg" class="status-msg"></p>
+      <a id="websiteLink" class="btn btn-primary hidden" target="_top" rel="noreferrer noopener">เข้าสู่หน้าเว็บไซต์</a>
+      <a id="cardLink" class="btn btn-primary" href="https://liff.line.me/2012496691-UhFX7TOn">เปิดบัตรสมาชิก</a>
+      <a class="btn btn-green" href="https://line.me/R/oaMessage/%40689dyeys/" onclick="return goBackToOA(event)">กลับสู่ LINE OA</a>
+    </section>
+
+    <!-- Pending -->
+    <section id="pendingArea" class="panel center hidden">
+      <div class="status-icon warning-icon">!</div>
+      <h2 class="status-title">อยู่ระหว่างตรวจสอบข้อมูล</h2>
+      <p id="pendingMsg" class="status-msg"></p>
+      <button class="btn btn-primary" type="button" onclick="init()">ตรวจสอบสถานะอีกครั้ง</button>
+      <a class="btn btn-green" href="https://line.me/R/oaMessage/%40689dyeys/" onclick="return goBackToOA(event)">กลับสู่ LINE OA</a>
+    </section>
+
+    <!-- Error -->
+    <section id="errorArea" class="panel center hidden">
+      <div class="status-icon error-icon">!</div>
+      <h2 class="status-title">ไม่สามารถดำเนินการได้</h2>
+      <p id="errorMsg" class="status-msg"></p>
+      <button class="btn btn-primary" type="button" onclick="init()">ลองใหม่อีกครั้ง</button>
+      <a class="btn btn-green" href="https://line.me/R/oaMessage/%40689dyeys/" onclick="return goBackToOA(event)">กลับสู่ LINE OA</a>
+    </section>
+
+    <footer class="footer">
+      ระบบทะเบียนสมาชิกดิจิทัล • ชมรม พสบ.ทอ. รุ่น 20<br>
+      PSB20 Register v5
+    </footer>
+  </main>
+
+  <script>
+    const LIFF_ID = '2012496691-mDjreoXQ';
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw8baenWW34jLGz7w5rRMV89h-4cMBkqWl_G-pDdaJNbaxrm9bGa8PR1qf7E3-5AEOEUA/exec';
+    const CARD_LIFF_URL = 'https://liff.line.me/2012496691-UhFX7TOn';
+
+    const $ = id => document.getElementById(id);
+    let liffReady = false;
+    let session = '';
+    let busy = false;
+    let cbSeq = 0;
+
+    function showSection(id) {
+      document.querySelectorAll('main > section').forEach(s => {
+        s.classList.toggle('hidden', s.id !== id);
+      });
+    }
+
+    function showLoading(msg) {
+      $('loadingMsg').textContent = msg;
+      showSection('loadingArea');
+    }
+
+    function showError(msg) {
+      $('errorMsg').textContent = msg || 'เกิดข้อผิดพลาด กรุณาลองใหม่อีกครั้ง';
+      showSection('errorArea');
+    }
+
+    function showFormError(msg) {
+      $('formError').textContent = msg;
+      $('formError').classList.remove('hidden');
+      showSection('formArea');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function clearFormError() {
+      $('formError').textContent = '';
+      $('formError').classList.add('hidden');
+    }
+
+    function goBackToOA(event) {
+      try {
+        if (liffReady && window.liff && liff.isInClient()) {
+          if (event) event.preventDefault();
+          liff.closeWindow();
+          return false;
+        }
+      } catch (e) {}
+      return true;
+    }
+
+    function makeReqId() {
+      return Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+    }
+
+    function jsonp(params, timeoutMs) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'psbCb_' + Date.now() + '_' + (++cbSeq);
+        const script = document.createElement('script');
+        let settled = false;
+
+        const cleanup = () => {
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+        };
+
+        const timer = setTimeout(() => {
+          if (settled) return;
+          settled = true;
+          cleanup();
+          reject(new Error('ระบบตอบกลับช้า กรุณาตรวจสอบสถานะหรือลองใหม่อีกครั้ง'));
+        }, timeoutMs || 15000);
+
+        window[cbName] = data => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          resolve(data);
+        };
+
+        const qs = new URLSearchParams(Object.assign({}, params, {
+          callback: cbName,
+          _t: Date.now() + '_' + cbSeq
+        }));
+
+        script.async = true;
+        script.onerror = () => {
+          if (settled) return;
+          settled = true;
+          clearTimeout(timer);
+          cleanup();
+          reject(new Error('เชื่อมต่อระบบสมาชิกไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'));
+        };
+        script.src = WEB_APP_URL + '?' + qs.toString();
+        document.head.appendChild(script);
+      });
+    }
+
+    function getFormData() {
+      return {
+        prefix: $('prefix').value.trim(),
+        firstName: $('firstName').value.trim(),
+        lastName: $('lastName').value.trim(),
+        nickname: $('nickname').value.trim(),
+        class: '20',
+        phone: $('phone').value.trim(),
+        lineId: $('lineId').value.trim(),
+        organization: $('organization').value.trim(),
+        position: $('position').value.trim()
+      };
+    }
+
+    function handleState(res, justRegistered) {
+      if (res.state === 'new') {
+        clearFormError();
+        showSection('formArea');
+        return;
+      }
+      if (res.state === 'approved') {
+        const websiteUrl = /^https:\/\//i.test(res.websiteUrl || '') ? res.websiteUrl : '';
+        $('cardLink').href = res.cardUrl || CARD_LIFF_URL;
+        if (!justRegistered && websiteUrl) {
+          $('successTitle').textContent = 'คุณเป็นสมาชิกแล้ว';
+          $('successMsg').textContent = 'กำลังพาคุณเข้าสู่หน้าเว็บไซต์… หากไม่เปลี่ยนหน้าอัตโนมัติ กรุณากดปุ่มด้านล่าง';
+          $('websiteLink').href = websiteUrl;
+          $('websiteLink').classList.remove('hidden');
+          showSection('successArea');
+          setTimeout(() => { window.location.replace(websiteUrl); }, 300);
+          return;
+        }
+        $('successTitle').textContent = justRegistered ? 'ลงทะเบียนสำเร็จ' : 'คุณเป็นสมาชิกแล้ว';
+        $('successMsg').textContent = res.message || 'บัญชี LINE นี้ลงทะเบียนแล้ว กดเปิดบัตรเพื่อรับบัตรสมาชิกในแชท LINE OA ได้ทันที';
+        $('websiteLink').classList.add('hidden');
+        showSection('successArea');
+        return;
+      }
+      if (res.state === 'pending') {
+        $('pendingMsg').textContent = res.message || 'คำขอของคุณอยู่ระหว่างการตรวจสอบ กรุณารอเจ้าหน้าที่อนุมัติ';
+        showSection('pendingArea');
+        return;
+      }
+      showError(res.message || 'กรุณาติดต่อผู้ดูแลระบบเพื่อตรวจสอบสถานะสมาชิก');
+    }
+
+    async function init() {
+      if (busy) return;
+      busy = true;
+      showLoading('กำลังเชื่อมต่อบัญชี LINE และตรวจสอบสถานะสมาชิก…');
+      try {
+        if (!liffReady) {
+          await liff.init({ liffId: LIFF_ID });
+          liffReady = true;
+        }
+        if (!liff.isLoggedIn()) {
+          if (!liff.isInClient()) {
+            const flag = 'psb20_reg_login';
+            if (!sessionStorage.getItem(flag)) {
+              sessionStorage.setItem(flag, '1');
+              liff.login({ redirectUri: window.location.href });
+              return;
+            }
+            sessionStorage.removeItem(flag);
+          }
+          showError('กรุณาเปิดหน้าลงทะเบียนจากเมนูในแอป LINE');
+          return;
+        }
+        sessionStorage.removeItem('psb20_reg_login');
+
+        const idToken = liff.getIDToken();
+        if (!idToken) {
+          showError('ไม่พบข้อมูลยืนยันบัญชี LINE (เช็กการเปิด scope openid ใน LINE Developers แล้วเปิดเมนูใหม่อีกครั้ง)');
+          return;
+        }
+
+        const res = await jsonp({ api: 'reginit', idToken: idToken }, 15000);
+        if (!res || !res.success) {
+          if (res && res.code === 'AUTH_ERROR' && !liff.isInClient()) {
+            const flag = 'psb20_reg_relogin';
+            if (!sessionStorage.getItem(flag)) {
+              sessionStorage.setItem(flag, '1');
+              liff.logout();
+              liff.login({ redirectUri: window.location.href });
+              return;
+            }
+            sessionStorage.removeItem(flag);
+          }
+          showError((res && res.message) || 'ตรวจสอบสถานะสมาชิกไม่สำเร็จ');
+          return;
+        }
+        sessionStorage.removeItem('psb20_reg_relogin');
+        session = res.session || '';
+        handleState(res, false);
+      } catch (err) {
+        showError((err && err.message) || 'เชื่อมต่อระบบไม่สำเร็จ');
+      } finally {
+        busy = false;
+      }
+    }
+
+    async function submitForm(mode) {
+      if (busy) return;
+      clearFormError();
+      const data = getFormData();
+      const isLink = mode === 'link';
+
+      if (isLink) {
+        if (!data.firstName || !data.lastName) return showFormError('กรุณากรอกชื่อและนามสกุล');
+        if (!/^0\d{9}$/.test(data.phone)) return showFormError('กรุณากรอกเบอร์โทรศัพท์ 10 หลัก');
+      } else {
+        if (!data.prefix) return showFormError('กรุณากรอกคำนำหน้า / ยศ');
+        if (!data.firstName || !data.lastName) return showFormError('กรุณากรอกชื่อและนามสกุล');
+        if (!/^0\d{9}$/.test(data.phone)) return showFormError('กรุณากรอกเบอร์โทรศัพท์ 10 หลัก');
+        if (!data.lineId) return showFormError('กรุณากรอก LINE ID');
+        if (!data.organization) return showFormError('กรุณากรอกหน่วยงาน');
+        if (!data.position) return showFormError('กรุณากรอกตำแหน่ง');
+      }
+
+      busy = true;
+      $('submitBtn').disabled = true;
+      $('linkBtn').disabled = true;
+      showLoading(isLink ? 'กำลังตรวจสอบข้อมูลสมาชิกเดิม…' : 'กำลังบันทึกข้อมูลสมาชิก…');
+      try {
+        const res = await jsonp({
+          api: isLink ? 'link' : 'register',
+          session: session,
+          reqId: makeReqId(),
+          data: JSON.stringify(data)
+        }, 22000);
+
+        if (!res) {
+          showError('ระบบไม่ตอบกลับ กรุณากดลองใหม่อีกครั้ง');
+          return;
+        }
+        if (res.code === 'SESSION_ERROR') {
+          showFormError('เซสชันหมดอายุ กรุณาปิดแล้วเปิดเมนูลงทะเบียนใหม่อีกครั้ง');
+          return;
+        }
+        if (res.code === 'ALREADY_REGISTERED') {
+          handleState(res, false);
+          return;
+        }
+        if (res.code === 'PHONE_TAKEN' || res.code === 'INPUT_ERROR') {
+          showFormError(res.message);
+          return;
+        }
+        if (res.success && (res.state === 'approved' || res.state === 'pending')) {
+          handleState(res, !isLink);
+          return;
+        }
+        showError(res.message || 'บันทึกข้อมูลไม่สำเร็จ');
+      } catch (err) {
+        showError((err && err.message) || 'บันทึกข้อมูลไม่สำเร็จ');
+      } finally {
+        busy = false;
+        $('submitBtn').disabled = false;
+        $('linkBtn').disabled = false;
+      }
+    }
+
+    $('regForm').addEventListener('submit', e => {
+      e.preventDefault();
+      submitForm('register');
+    });
+    $('linkBtn').addEventListener('click', () => submitForm('link'));
+    $('phone').addEventListener('input', e => {
+      e.target.value = e.target.value.replace(/\D/g, '').slice(0, 10);
+    });
+
+    init();
+  </script>
+</body>
+</html>

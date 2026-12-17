@@ -140,7 +140,7 @@
 
   <script>
     // เปลี่ยนค่านี้เป็น LIFF ID ของแอป "PSB20 Share Card" ที่สร้างใหม่
-    const SHARE_LIFF_ID = 'ใส่_SHARE_LIFF_ID_ที่นี่';
+    const SHARE_LIFF_ID = '2012496691-oSpXImVI';
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw8baenWW34jLGz7w5rRMV89h-4cMBkqWl_G-pDdaJNbaxrm9bGa8PR1qf7E3-5AEOEUA/exec';
     const OA_URL = 'https://line.me/R/oaMessage/%40689dyeys/';
 
@@ -287,7 +287,7 @@
       }
 
       if (!liff.isInClient()) {
-        const liffLink = 'https://liff.line.me/' + 2012496691-oSpXImVI +
+        const liffLink = 'https://liff.line.me/' + SHARE_LIFF_ID +
           '?id=' + encodeURIComponent(params.id) +
           '&sig=' + encodeURIComponent(params.sig);
         $('openLineBtn').href = liffLink;

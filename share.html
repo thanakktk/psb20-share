@@ -196,9 +196,15 @@
     async function fetchCard(id, sig) {
       const url = WEB_APP_URL +
         '?page=sharedata&id=' + encodeURIComponent(id) +
-        '&sig=' + encodeURIComponent(sig);
-      const res = await fetch(url, { redirect: 'follow', cache: 'no-store' });
-      return res.json();
+        '&sig=' + encodeURIComponent(sig) +
+        '&_t=' + Date.now();
+      const res = await fetch(url, { redirect: 'follow' });
+      const text = await res.text();
+      try {
+        return JSON.parse(text);
+      } catch (e) {
+        throw new Error('ไม่ใช่ JSON (HTTP ' + res.status + '): ' + text.slice(0, 80));
+      }
     }
 
     async function openPicker(isAuto) {
@@ -256,15 +262,18 @@
         liffErr = (e && (e.code || e.message)) || 'LIFF init error';
       }
 
-      const params = getParams();
-      let data = await dataPromise;
-      if (!data && params.id && params.sig) {
-        try {
-          data = await fetchCard(params.id, params.sig);
-        } catch (e) {
-          data = { success: false, message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ กรุณาลองใหม่' };
-        }
-      }
+        const params = getParams();
+              let data = await dataPromise;
+              if (!data && params.id && params.sig) {
+                try {
+                  data = await fetchCard(params.id, params.sig);
+                } catch (e) {
+                  data = {
+                    success: false,
+                    message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && e.message) || 'error')
+                  };
+                }
+              }
 
       $('spinner').hidden = true;
 

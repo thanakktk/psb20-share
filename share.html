@@ -22,44 +22,21 @@
       justify-content: center;
       padding: 18px;
     }
-    .wrap {
-      width: 100%;
-      max-width: 420px;
-      text-align: center;
-    }
+    .wrap { width: 100%; max-width: 420px; text-align: center; }
     .card {
       background: linear-gradient(160deg, #15588B, #08284F 52%, #0D416E);
       color: #fff;
       border-radius: 18px;
       padding: 24px 18px 20px;
-      box-shadow: 0 10px 28px rgba(18, 52, 90, 0.16);
+      box-shadow: 0 10px 28px rgba(18,52,90,.16);
       margin-bottom: 16px;
       overflow-wrap: anywhere;
     }
-    .logo {
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 10px;
-      display: block;
-    }
+    .logo { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; display: block; }
     .club { font-size: 20px; font-weight: 600; line-height: 1.35; }
     .sub { font-size: 14px; color: #F2CC76; margin-top: 3px; }
-    .identity {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: left;
-      margin: 22px 0 8px;
-    }
-    .avatar {
-      width: 82px;
-      height: 82px;
-      border-radius: 50%;
-      object-fit: cover;
-      flex-shrink: 0;
-    }
+    .identity { display: flex; align-items: center; gap: 14px; text-align: left; margin: 22px 0 8px; }
+    .avatar { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
     .details { min-width: 0; flex: 1; font-size: 13.5px; line-height: 1.65; color: #E9F5FF; }
     .name { font-size: 17px; font-weight: 600; color: #fff; margin: 0 0 3px; }
     .klass { color: #FFE099; font-weight: 600; }
@@ -70,15 +47,16 @@
       border-top-color: #103665;
       border-radius: 50%;
       margin: 0 auto 14px;
-      animation: spin 0.9s linear infinite;
+      animation: spin .9s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .status {
-      font-size: 14px;
-      color: #334155;
-      line-height: 1.7;
-      margin: 10px 0 16px;
-      overflow-wrap: anywhere;
+    .status { font-size: 14px; color: #334155; line-height: 1.7; margin: 10px 0 16px; overflow-wrap: anywhere; }
+    .status-ok {
+      background: #ecfdf5;
+      color: #15803d;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-weight: 500;
     }
     .btn {
       display: block;
@@ -97,12 +75,8 @@
     .btn + .btn { margin-top: 10px; }
     .btn-blue { background: #2F80ED; }
     .btn-green { background: #06c755; }
-    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
-    .ver {
-      margin-top: 16px;
-      font-size: 11px;
-      color: #94a3b8;
-    }
+    .btn:disabled { opacity: .6; cursor: not-allowed; }
+    .ver { margin-top: 16px; font-size: 11px; color: #94a3b8; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -137,11 +111,10 @@
     </a>
     <a id="backBtn" class="btn btn-green"
        href="https://line.me/R/oaMessage/%40689dyeys/"
-       target="_top" rel="noreferrer noopener"
        onclick="return goBackToOA(event)">
       กลับสู่ LINE OA
     </a>
-    <div class="ver">PSB20 Share v3</div>
+    <div class="ver">PSB20 Share v4</div>
   </main>
 
   <script>
@@ -157,12 +130,16 @@
     function getParams() {
       const out = new URLSearchParams(window.location.search);
       if (!out.get('id') || !out.get('sig')) {
-        const state = out.get('liff.state') || '';
-        const qIndex = state.indexOf('?');
-        const rawQuery = qIndex >= 0 ? state.slice(qIndex + 1) : state;
-        const inner = new URLSearchParams(rawQuery);
-        if (!out.get('id') && inner.get('id')) out.set('id', inner.get('id'));
-        if (!out.get('sig') && inner.get('sig')) out.set('sig', inner.get('sig'));
+        let state = out.get('liff.state') || '';
+        for (let i = 0; i < 2; i++) {
+          const qIndex = state.indexOf('?');
+          const rawQuery = qIndex >= 0 ? state.slice(qIndex + 1) : state;
+          const inner = new URLSearchParams(rawQuery);
+          if (!out.get('id') && inner.get('id')) out.set('id', inner.get('id'));
+          if (!out.get('sig') && inner.get('sig')) out.set('sig', inner.get('sig'));
+          if (out.get('id') && out.get('sig')) break;
+          try { state = decodeURIComponent(state); } catch (e) { break; }
+        }
       }
       return {
         id: (out.get('id') || '').trim(),
@@ -230,21 +207,23 @@
           resolve(data);
         };
 
+        const qs = new URLSearchParams({
+          api: 'sharedata',
+          id: id,
+          sig: sig,
+          callback: cbName,
+          _t: Date.now() + '_' + cbSeq
+        });
+
         script.async = true;
         script.onerror = () => {
           if (settled) return;
           settled = true;
           clearTimeout(timer);
           cleanup();
-          reject(new Error('โหลดสคริปต์ข้อมูลบัตรไม่สำเร็จ (เช็ก Code.gs เวอร์ชันใหม่ / JSONP)'));
+          reject(new Error('โหลดข้อมูลบัตรไม่สำเร็จ กรุณาตรวจ Deployment V5.0 ใน Apps Script'));
         };
-
-        script.src = WEB_APP_URL +
-          '?page=sharedata&id=' + encodeURIComponent(id) +
-          '&sig=' + encodeURIComponent(sig) +
-          '&callback=' + encodeURIComponent(cbName) +
-          '&_t=' + Date.now();
-
+        script.src = WEB_APP_URL + '?' + qs.toString();
         document.head.appendChild(script);
       });
     }
@@ -253,19 +232,19 @@
       if (picking || !activeFlex) return;
       picking = true;
       $('shareBtn').disabled = true;
+      $('status').className = 'status';
       $('status').textContent = 'กำลังเปิดหน้าต่างเลือกเพื่อนหรือกลุ่มใน LINE…';
       try {
         const result = await liff.shareTargetPicker([activeFlex], { isMultiple: true });
         if (result && result.status === 'success') {
-          $('status').textContent = 'แชร์นามบัตรแบบการ์ดแล้ว กำลังกลับเข้าแชท…';
+          $('status').className = 'status status-ok';
+          $('status').textContent = '✓ แชร์นามบัตรแบบการ์ดแล้ว กำลังกลับเข้าแชท…';
           $('shareBtn').hidden = true;
           setTimeout(() => {
             try {
-              if (liffReady && liff.isInClient()) {
-                liff.closeWindow();
-              }
+              if (liffReady && liff.isInClient()) liff.closeWindow();
             } catch (e) {}
-          }, 400);
+          }, 450);
           return;
         }
         $('status').textContent = 'ปิดหน้าต่างเลือกผู้รับแล้ว กดปุ่มด้านล่างหากต้องการแชร์อีกครั้ง';
@@ -286,12 +265,6 @@
 
     async function init() {
       const initialParams = getParams();
-      if (!/^\d+-[A-Za-z0-9_-]+$/.test(SHARE_LIFF_ID)) {
-        $('spinner').hidden = true;
-        $('status').textContent = 'ยังไม่ได้ใส่ค่า SHARE_LIFF_ID ในไฟล์ share.html';
-        return;
-      }
-
       let firstErr = null;
       const dataPromise = (initialParams.id && initialParams.sig)
         ? fetchCard(initialParams.id, initialParams.sig).catch(err => {
@@ -314,7 +287,7 @@
         if (firstErr && params.id === initialParams.id && params.sig === initialParams.sig) {
           data = {
             success: false,
-            message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((firstErr && (firstErr.message || firstErr.name)) || String(firstErr))
+            message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((firstErr && firstErr.message) || String(firstErr))
           };
         } else {
           try {
@@ -322,7 +295,7 @@
           } catch (e) {
             data = {
               success: false,
-              message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && (e.message || e.name)) || String(e))
+              message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && e.message) || String(e))
             };
           }
         }

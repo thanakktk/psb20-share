@@ -5,38 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>แชร์นามบัตร • พสบ.ทอ. รุ่น 20</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://static.line-scdn.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       min-height: 100vh;
       background: #edf2f8;
-      font-family: 'Prompt', sans-serif;
+      font-family: 'Prompt', system-ui, -apple-system, sans-serif;
       color: #183153;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 18px;
     }
-    .wrap { width: 100%; max-width: 420px; text-align: center; }
+    .wrap {
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+    }
     .card {
       background: linear-gradient(160deg, #15588B, #08284F 52%, #0D416E);
       color: #fff;
       border-radius: 18px;
       padding: 24px 18px 20px;
-      box-shadow: 0 10px 28px rgba(18,52,90,.16);
+      box-shadow: 0 10px 28px rgba(18, 52, 90, 0.16);
       margin-bottom: 16px;
       overflow-wrap: anywhere;
     }
-    .logo { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; display: block; }
+    .logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 10px;
+      display: block;
+    }
     .club { font-size: 20px; font-weight: 600; line-height: 1.35; }
     .sub { font-size: 14px; color: #F2CC76; margin-top: 3px; }
-    .identity { display: flex; align-items: center; gap: 14px; text-align: left; margin: 22px 0 8px; }
-    .avatar { width: 82px; height: 82px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+    .identity {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      margin: 22px 0 8px;
+    }
+    .avatar {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
     .details { min-width: 0; flex: 1; font-size: 13.5px; line-height: 1.65; color: #E9F5FF; }
     .name { font-size: 17px; font-weight: 600; color: #fff; margin: 0 0 3px; }
     .klass { color: #FFE099; font-weight: 600; }
@@ -47,16 +72,15 @@
       border-top-color: #103665;
       border-radius: 50%;
       margin: 0 auto 14px;
-      animation: spin .9s linear infinite;
+      animation: spin 0.9s linear infinite;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .status { font-size: 14px; color: #334155; line-height: 1.7; margin: 10px 0 16px; overflow-wrap: anywhere; }
-    .status-ok {
-      background: #ecfdf5;
-      color: #15803d;
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-weight: 500;
+    .status {
+      font-size: 14px;
+      color: #334155;
+      line-height: 1.7;
+      margin: 10px 0 16px;
+      overflow-wrap: anywhere;
     }
     .btn {
       display: block;
@@ -75,8 +99,12 @@
     .btn + .btn { margin-top: 10px; }
     .btn-blue { background: #2F80ED; }
     .btn-green { background: #06c755; }
-    .btn:disabled { opacity: .6; cursor: not-allowed; }
-    .ver { margin-top: 16px; font-size: 11px; color: #94a3b8; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .ver {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -101,7 +129,7 @@
       </div>
     </article>
 
-    <p id="status" class="status">กำลังเปิดหน้าแชร์นามบัตร…</p>
+    <p id="status" class="status">กำลังเตรียมนามบัตรสำหรับแชร์…</p>
 
     <button id="shareBtn" class="btn btn-blue" type="button" hidden>
       แชร์นามบัตร (เลือกเพื่อน/กลุ่ม)
@@ -111,40 +139,164 @@
     </a>
     <a id="backBtn" class="btn btn-green"
        href="https://line.me/R/oaMessage/%40689dyeys/"
+       target="_top" rel="noreferrer noopener"
        onclick="return goBackToOA(event)">
       กลับสู่ LINE OA
     </a>
-    <div class="ver">PSB20 Share v4</div>
+    <div class="ver">PSB20 Share v3</div>
   </main>
 
   <script>
     const SHARE_LIFF_ID = '2012496691-oSpXImVI';
     const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbw8baenWW34jLGz7w5rRMV89h-4cMBkqWl_G-pDdaJNbaxrm9bGa8PR1qf7E3-5AEOEUA/exec';
+    const CACHE_PREFIX = 'psb20_share_v3:';
+    const CACHE_TTL_WITH_VER_MS = 24 * 60 * 60 * 1000; // 24 ชม. เมื่อมี &v= กำกับเวอร์ชันข้อมูล
+    const CACHE_TTL_NO_VER_MS = 15 * 60 * 1000;       // 15 นาที สำหรับการ์ดเดิมที่ยังไม่มี &v=
 
     const $ = id => document.getElementById(id);
     let liffReady = false;
     let activeFlex = null;
     let picking = false;
-    let cbSeq = 0;
+
+    function decodeSafe(str) {
+      let current = String(str || '');
+      for (let i = 0; i < 2; i++) {
+        try {
+          const decoded = decodeURIComponent(current);
+          if (decoded === current) break;
+          current = decoded;
+        } catch (e) {
+          break;
+        }
+      }
+      return current;
+    }
 
     function getParams() {
       const out = new URLSearchParams(window.location.search);
       if (!out.get('id') || !out.get('sig')) {
-        let state = out.get('liff.state') || '';
-        for (let i = 0; i < 2; i++) {
-          const qIndex = state.indexOf('?');
-          const rawQuery = qIndex >= 0 ? state.slice(qIndex + 1) : state;
-          const inner = new URLSearchParams(rawQuery);
-          if (!out.get('id') && inner.get('id')) out.set('id', inner.get('id'));
-          if (!out.get('sig') && inner.get('sig')) out.set('sig', inner.get('sig'));
-          if (out.get('id') && out.get('sig')) break;
-          try { state = decodeURIComponent(state); } catch (e) { break; }
-        }
+        const state = decodeSafe(out.get('liff.state') || '');
+        const qIndex = state.indexOf('?');
+        const rawQuery = qIndex >= 0 ? state.slice(qIndex + 1) : state;
+        const inner = new URLSearchParams(rawQuery);
+        if (!out.get('id') && inner.get('id')) out.set('id', inner.get('id'));
+        if (!out.get('sig') && inner.get('sig')) out.set('sig', inner.get('sig'));
+        if (!out.get('v') && inner.get('v')) out.set('v', inner.get('v'));
       }
       return {
         id: (out.get('id') || '').trim(),
-        sig: (out.get('sig') || '').trim()
+        sig: (out.get('sig') || '').trim(),
+        v: (out.get('v') || '').trim()
       };
+    }
+
+    function cacheKeyFor(params) {
+      return CACHE_PREFIX + params.id + ':' + params.sig + ':' + (params.v || '');
+    }
+
+    function readLocalCache(params) {
+      try {
+        const raw = localStorage.getItem(cacheKeyFor(params));
+        if (!raw) return null;
+        const entry = JSON.parse(raw);
+        const ttl = params.v ? CACHE_TTL_WITH_VER_MS : CACHE_TTL_NO_VER_MS;
+        if (!entry || !entry.data || !entry.savedAt || (Date.now() - entry.savedAt > ttl)) {
+          return null;
+        }
+        if (entry.data.success && entry.data.flex) {
+          return entry.data;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function writeLocalCache(params, data) {
+      if (!data || !data.success || !data.flex) return;
+      try {
+        const memberPrefix = CACHE_PREFIX + params.id + ':';
+        const targetKey = cacheKeyFor(params);
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+          const k = localStorage.key(i);
+          if (k && k.startsWith(memberPrefix) && k !== targetKey) {
+            localStorage.removeItem(k);
+          }
+        }
+        localStorage.setItem(targetKey, JSON.stringify({ savedAt: Date.now(), data: data }));
+      } catch (e) {}
+    }
+
+    function loadLiffSdk() {
+      if (window.liff) return Promise.resolve();
+      return new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://static.line-scdn.net/liff/edge/2/sdk.js';
+        script.async = true;
+        script.onload = () => (window.liff ? resolve() : reject(new Error('LIFF SDK unavailable')));
+        script.onerror = () => reject(new Error('โหลด LIFF SDK ไม่สำเร็จ'));
+        document.head.appendChild(script);
+      });
+    }
+
+    function fetchCardJsonp(id, sig) {
+      return new Promise((resolve, reject) => {
+        const cbName = 'psbCb_' + Math.random().toString(36).slice(2, 10);
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('โหลดข้อมูลบัตรช้าเกินกำหนด'));
+        }, 12000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+        }
+
+        window[cbName] = data => {
+          cleanup();
+          resolve(data);
+        };
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('เชื่อมต่อเซิร์ฟเวอร์สมาชิกไม่สำเร็จ'));
+        };
+        script.src = WEB_APP_URL +
+          '?page=sharedata&id=' + encodeURIComponent(id) +
+          '&sig=' + encodeURIComponent(sig) +
+          '&callback=' + encodeURIComponent(cbName);
+        document.head.appendChild(script);
+      });
+    }
+
+    async function fetchCard(id, sig) {
+      const url = WEB_APP_URL +
+        '?page=sharedata&id=' + encodeURIComponent(id) +
+        '&sig=' + encodeURIComponent(sig) +
+        '&_t=' + Date.now();
+
+      const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+      const timer = controller ? setTimeout(() => controller.abort(), 12000) : null;
+      try {
+        const res = await fetch(url, {
+          redirect: 'follow',
+          signal: controller ? controller.signal : undefined
+        });
+        const text = await res.text();
+        try {
+          return JSON.parse(text);
+        } catch (e) {
+          throw new Error('HTTP ' + res.status + ' ไม่ใช่ JSON (ตรวจ WEB_APP_URL และสิทธิ์ Anyone)');
+        }
+      } catch (fetchErr) {
+        // หาก WebView เก่าติด CORS 302 ของ Apps Script ให้สลับไปใช้ JSONP อัตโนมัติ
+        try {
+          return await fetchCardJsonp(id, sig);
+        } catch (jsonpErr) {
+          throw new Error((fetchErr && fetchErr.message) || (jsonpErr && jsonpErr.message) || 'เชื่อมต่อไม่ได้');
+        }
+      } finally {
+        if (timer) clearTimeout(timer);
+      }
     }
 
     function renderPreview(member) {
@@ -152,13 +304,13 @@
       const logo = $('cLogo');
       logo.onerror = () => { logo.hidden = true; };
       if (/^https:\/\//i.test(member.logoUrl || '')) {
-        logo.src = member.logoUrl;
+        if (logo.getAttribute('src') !== member.logoUrl) logo.src = member.logoUrl;
         logo.hidden = false;
       }
       const avatar = $('cAvatar');
       avatar.onerror = () => { avatar.hidden = true; };
       if (/^https:\/\//i.test(member.avatarUrl || '')) {
-        avatar.src = member.avatarUrl;
+        if (avatar.getAttribute('src') !== member.avatarUrl) avatar.src = member.avatarUrl;
         avatar.hidden = false;
       }
       $('cName').textContent = [member.prefix, member.firstName, member.lastName].filter(Boolean).join(' ');
@@ -181,70 +333,23 @@
       return true;
     }
 
-    function fetchCard(id, sig) {
-      return new Promise((resolve, reject) => {
-        const cbName = 'psbCb_' + Date.now() + '_' + (++cbSeq);
-        const script = document.createElement('script');
-        let settled = false;
-
-        const cleanup = () => {
-          if (script.parentNode) script.parentNode.removeChild(script);
-          try { delete window[cbName]; } catch (e) { window[cbName] = undefined; }
-        };
-
-        const timer = setTimeout(() => {
-          if (settled) return;
-          settled = true;
-          cleanup();
-          reject(new Error('หมดเวลาโหลดข้อมูล (JSONP timeout)'));
-        }, 12000);
-
-        window[cbName] = data => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          cleanup();
-          resolve(data);
-        };
-
-        const qs = new URLSearchParams({
-          api: 'sharedata',
-          id: id,
-          sig: sig,
-          callback: cbName,
-          _t: Date.now() + '_' + cbSeq
-        });
-
-        script.async = true;
-        script.onerror = () => {
-          if (settled) return;
-          settled = true;
-          clearTimeout(timer);
-          cleanup();
-          reject(new Error('โหลดข้อมูลบัตรไม่สำเร็จ กรุณาตรวจ Deployment V5.0 ใน Apps Script'));
-        };
-        script.src = WEB_APP_URL + '?' + qs.toString();
-        document.head.appendChild(script);
-      });
-    }
-
     async function openPicker(isAuto) {
       if (picking || !activeFlex) return;
       picking = true;
       $('shareBtn').disabled = true;
-      $('status').className = 'status';
       $('status').textContent = 'กำลังเปิดหน้าต่างเลือกเพื่อนหรือกลุ่มใน LINE…';
       try {
         const result = await liff.shareTargetPicker([activeFlex], { isMultiple: true });
         if (result && result.status === 'success') {
-          $('status').className = 'status status-ok';
-          $('status').textContent = '✓ แชร์นามบัตรแบบการ์ดแล้ว กำลังกลับเข้าแชท…';
+          $('status').textContent = 'แชร์นามบัตรแบบการ์ดแล้ว กำลังกลับเข้าแชท…';
           $('shareBtn').hidden = true;
           setTimeout(() => {
             try {
-              if (liffReady && liff.isInClient()) liff.closeWindow();
+              if (liffReady && liff.isInClient()) {
+                liff.closeWindow();
+              }
             } catch (e) {}
-          }, 450);
+          }, 350);
           return;
         }
         $('status').textContent = 'ปิดหน้าต่างเลือกผู้รับแล้ว กดปุ่มด้านล่างหากต้องการแชร์อีกครั้ง';
@@ -264,38 +369,65 @@
     }
 
     async function init() {
-      const initialParams = getParams();
-      let firstErr = null;
-      const dataPromise = (initialParams.id && initialParams.sig)
-        ? fetchCard(initialParams.id, initialParams.sig).catch(err => {
-            firstErr = err;
-            return null;
-          })
-        : Promise.resolve(null);
-
-      let liffErr = '';
-      try {
-        await liff.init({ liffId: SHARE_LIFF_ID });
-        liffReady = true;
-      } catch (e) {
-        liffErr = (e && (e.code || e.message)) || 'LIFF init error';
+      if (!/^\d+-[A-Za-z0-9_-]+$/.test(SHARE_LIFF_ID)) {
+        $('spinner').hidden = true;
+        $('status').textContent = 'ยังไม่ได้ใส่ค่า SHARE_LIFF_ID ในไฟล์ share.html';
+        return;
       }
 
+      const initialParams = getParams();
+      const cachedInitial = (initialParams.id && initialParams.sig)
+        ? readLocalCache(initialParams)
+        : null;
+
+      if (cachedInitial) {
+        activeFlex = cachedInitial.flex;
+        renderPreview(cachedInitial.member);
+        $('status').textContent = 'พร้อมแชร์นามบัตร กำลังเปิดหน้าเลือกผู้รับ…';
+      }
+
+      // เริ่มโหลด LIFF SDK + liff.init() ขนานกับการโหลดข้อมูลบัตรจาก Apps Script
+      const liffTask = loadLiffSdk()
+        .then(() => liff.init({ liffId: SHARE_LIFF_ID }))
+        .then(() => ({ ok: true, err: '' }))
+        .catch(e => ({ ok: false, err: (e && (e.code || e.message)) || 'LIFF init error' }));
+
+      const dataTask = cachedInitial
+        ? Promise.resolve(cachedInitial)
+        : (initialParams.id && initialParams.sig)
+          ? fetchCard(initialParams.id, initialParams.sig)
+              .then(d => {
+                if (d && d.success) writeLocalCache(initialParams, d);
+                return d;
+              })
+              .catch(() => null)
+          : Promise.resolve(null);
+
+      // หากเป็นการ์ดเก่า (ไม่มี &v=) แอบรีเฟรชแคชเบื้องหลังไว้ให้รอบถัดไป
+      if (cachedInitial && !initialParams.v) {
+        fetchCard(initialParams.id, initialParams.sig)
+          .then(d => { if (d && d.success) writeLocalCache(initialParams, d); })
+          .catch(() => {});
+      }
+
+      const liffRes = await liffTask;
+      liffReady = liffRes.ok;
+
       const params = getParams();
-      let data = await dataPromise;
+      let data = await dataTask;
+
       if (!data && params.id && params.sig) {
-        if (firstErr && params.id === initialParams.id && params.sig === initialParams.sig) {
-          data = {
-            success: false,
-            message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((firstErr && firstErr.message) || String(firstErr))
-          };
+        const cachedAfter = readLocalCache(params);
+        if (cachedAfter) {
+          data = cachedAfter;
         } else {
           try {
             data = await fetchCard(params.id, params.sig);
+            if (data && data.success) writeLocalCache(params, data);
           } catch (e) {
             data = {
               success: false,
-              message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && e.message) || String(e))
+              message: 'เชื่อมต่อระบบสมาชิกไม่สำเร็จ: ' + ((e && (e.message || e.name)) || String(e))
             };
           }
         }
@@ -304,12 +436,12 @@
       $('spinner').hidden = true;
 
       if (!params.id || !params.sig) {
-        $('status').textContent = 'ไม่พบข้อมูลบัตรสำหรับแชร์ กรุณากดเมนู “การ์ดสมาชิก” เพื่อรับบัตรใบใหม่';
+        $('status').textContent = 'ไม่พบข้อมูลบัตรสำหรับแชร์ กรุณากดเมนู “บัตรสมาชิก” ในแชท LINE OA เพื่อรับบัตรใบใหม่';
         return;
       }
 
       if (!data || !data.success || !data.flex) {
-        $('status').textContent = (data && data.message) || 'โหลดข้อมูลบัตรไม่สำเร็จ กรุณากดเมนู “การ์ดสมาชิก” เพื่อรับบัตรใบใหม่';
+        $('status').textContent = (data && data.message) || 'โหลดข้อมูลบัตรไม่สำเร็จ กรุณากดเมนู “บัตรสมาชิก” เพื่อรับบัตรใบใหม่';
         return;
       }
 
@@ -317,14 +449,15 @@
       renderPreview(data.member);
 
       if (!liffReady) {
-        $('status').textContent = 'เตรียมระบบแชร์ LINE ไม่สำเร็จ (' + liffErr + ')';
+        $('status').textContent = 'เตรียมระบบแชร์ LINE ไม่สำเร็จ (' + liffRes.err + ')';
         return;
       }
 
       if (!liff.isInClient()) {
         const liffLink = 'https://liff.line.me/' + SHARE_LIFF_ID +
           '?id=' + encodeURIComponent(params.id) +
-          '&sig=' + encodeURIComponent(params.sig);
+          '&sig=' + encodeURIComponent(params.sig) +
+          (params.v ? '&v=' + encodeURIComponent(params.v) : '');
         $('openLineBtn').href = liffLink;
         $('openLineBtn').hidden = false;
         $('status').textContent = 'กรุณาเปิดหน้านี้ในแอป LINE เพื่อแชร์เป็นนามบัตรการ์ด';
@@ -332,11 +465,18 @@
       }
 
       if (!liff.isApiAvailable('shareTargetPicker')) {
-        $('status').textContent = 'ยังไม่ได้เปิด Share target picker ของแอป PSB20 Share Card ใน LINE Developers';
+        $('status').textContent = 'ยังไม่ได้เปิด Share target picker ของแอป Share LIFF ใน LINE Developers';
         return;
       }
 
       if (!liff.isLoggedIn()) {
+        try {
+          if (!sessionStorage.getItem('psb20_liff_login_tried')) {
+            sessionStorage.setItem('psb20_liff_login_tried', '1');
+            liff.login({ redirectUri: window.location.href });
+            return;
+          }
+        } catch (e) {}
         $('status').textContent = 'กรุณากดปุ่มแชร์จากบัตรสมาชิกในแชท LINE OA อีกครั้ง';
         return;
       }
